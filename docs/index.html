@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Brown · הדמיית תלת מימד · מנוי שנתי</title>
+<meta name="description" content="הדמיית תלת מימד אינטראקטיבית של פרויקט Golden Brown וסביבתו: דירות, קומות, חניון ושכונה, ישירות בדפדפן.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="brand" href="./">GOLDEN BROWN<small>הדמיית תלת מימד</small></a>
+ <nav><a href="#features">מה יש בהדמיה</a><a href="#buy">מחיר</a><a href="#contact">השארת פרטים</a><a class="btn" href="app/">כניסת מנויים</a></nav>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <h1>הדמיית תלת מימד של פרויקט Golden Brown וסביבתו</h1>
+ <p>סיור אינטראקטיבי בשני המגדלים, בדירות, בחניון ובשכונה, ישירות בדפדפן ובלי התקנה.</p>
+ <div class="cta"><a class="button" href="#buy">רכישת מנוי</a><a class="button ghost" href="app/">כבר יש לי מנוי</a></div>
+</div></div>
+
+<main>
+<section id="features"><div class="wrap">
+ <h2>מה יש בהדמיה</h2>
+ <div class="grid">
+  <div class="feat"><h3>הדירות מבפנים</h3><p>בית בובות, מעבר בין קומות וסיור בהליכה בתוך דירות מרוהטות.</p></div>
+  <div class="feat"><h3>עיצוב רהיטים</h3><p>החלפת ספות ושולחנות, צבעים וחומרים, והזזת הרהיטים בתוך הדירה.</p></div>
+  <div class="feat"><h3>הסביבה האמיתית</h3><p>פני השטח, כבישים עם שמות, מבנים, עצים ותצלומי לוויין של האזור.</p></div>
+  <div class="feat"><h3>תכנון ושימושי קרקע</h3><p>שכבות של ייעודי קרקע, שטחים ציבוריים ובינוי עתידי משוער.</p></div>
+  <div class="feat"><h3>חניון ונהיגה</h3><p>נסיעה ברכב עד החניון התת-קרקעי, וכניסה ברגל דרך המעליות.</p></div>
+  <div class="feat"><h3>שעה, עונה ועננות</h3><p>שינוי שעת היום, העונה והעננות כדי לראות אור, צל ונוף.</p></div>
+ </div>
+</div></section>
+
+<section id="buy"><div class="wrap">
+ <h2>מנוי שנתי</h2>
+ <div class="price">
+  <div class="plan">
+   <div class="amt"><span id="pAmt">750 ₪</span> <small id="pPer">לשנה</small></div>
+   <div class="note" id="pVat"></div>
+   <ul>
+    <li>גישה מלאה להדמיה למשך שנה ממועד מסירת פרטי הגישה</li>
+    <li>כניסה אישית עם שם משתמש וסיסמה</li>
+    <li>פרטי הגישה נשלחים <span id="pDel">תוך יום עסקים אחד מקבלת התשלום</span></li>
+   </ul>
+   <a class="button" id="payBtn" href="#" target="_blank" rel="noopener" aria-disabled="true">הרכישה תיפתח בקרוב</a>
+  </div>
+  <div>
+   <p class="note">התשלום מתבצע בעמוד מאובטח של ספק התשלום, ופרטי אמצעי התשלום אינם מגיעים לאתר. הקבלה נשלחת לכתובת הדוא"ל שמוזנת בעמוד התשלום. הרכישה כפופה ל<a href="terms.html">תקנון ותנאי השימוש</a>, כולל זכות ביטול עסקה לפי החוק.</p>
+   <p class="note">דרישות: מחשב או טאבלט עם גרסה עדכנית של Chrome, Edge, Firefox או Safari, וחיבור לאינטרנט.</p>
+   <p class="note">ההדמיה נועדה להמחשה בלבד. היא אינה קשורה ליזם הפרויקט ואינה מטעמו, ואין להסתמך עליה במקום המסמכים הרשמיים.</p>
+  </div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>השארת פרטים</h2>
+ <p class="note">לשאלות לפני רכישה, או לקבלת פרטים נוספים על המנוי.</p>
+ <form class="lead" id="lead" novalidate>
+  <label>שם מלא<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
+  <label>טלפון<input type="tel" name="phone" autocomplete="tel" dir="ltr" maxlength="30"></label>
+  <label class="full">דוא"ל<input type="email" name="email" autocomplete="email" dir="ltr" required maxlength="120"></label>
+  <label class="full">הודעה (רשות)<textarea name="message" maxlength="1500"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>אתר<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="full chk"><input type="checkbox" name="consent" required><span>קראתי את <a href="privacy.html">מדיניות הפרטיות</a>, ואפשר לחזור אליי בנוגע לפנייה.</span></label>
+  <div class="full"><button class="button" type="submit" id="leadGo">שליחה</button></div>
+  <div class="full msg" id="leadMsg" role="status" aria-live="polite"></div>
+ </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="links"><a href="terms.html">תקנון ותנאי שימוש</a><a href="privacy.html">מדיניות פרטיות</a><a href="app/">כניסת מנויים</a></div>
+ <p id="biz"></p>
+ <p>ההדמיה נועדה להמחשה בלבד ואינה מסמך רשמי. נתוני מפה © OpenStreetMap contributors · Overture Maps · Copernicus Sentinel · ESA WorldCover · Copernicus DEM · מודל רכב "Car Concept" (CC BY 4.0).</p>
+</div></footer>
+
+<script>
+(async () => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  let C = {};
+  try { const r = await fetch('config.json?t=' + Date.now(), { cache: 'no-store' }); if (r.ok) C = await r.json(); } catch (e) { }
+  const nis = n => Number(n).toLocaleString('he-IL') + ' ₪';
+  if (C.price) $('pAmt').textContent = nis(C.price);
+  if (C.period) $('pPer').textContent = C.period;
+  $('pVat').textContent = C.vat || '';
+  if (C.deliver) $('pDel').textContent = C.deliver;
+  const pay = $('payBtn');
+  if (C.payUrl && /^https:\/\//i.test(C.payUrl)) { pay.href = C.payUrl; pay.removeAttribute('aria-disabled'); pay.textContent = 'לרכישת מנוי'; }
+  else pay.addEventListener('click', e => e.preventDefault());
+  const b = C.business || {}, biz = [b.name, b.id && ('עוסק ' + b.id), b.address, b.phone].filter(Boolean);
+  $('biz').textContent = biz.length ? biz.join(' · ') : '';
+
+  const f = $('lead'), go = $('leadGo'), lead = C.lead || {};
+  const msg = (t, c) => { const m = $('leadMsg'); m.textContent = t; m.className = 'full msg' + (c ? ' ' + c : ''); };
+  if (!lead.endpoint || !/^https:\/\//i.test(lead.endpoint)) { for (const el of f.elements) el.disabled = true; msg('טופס הפנייה יופעל בקרוב.'); return; }
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(f));
+    if (d.website) return;                                   // spam trap
+    if (!d.name || !d.name.trim()) { msg('יש למלא שם.', 'err'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '')) { msg('יש למלא כתובת דוא"ל תקינה.', 'err'); return; }
+    if (!d.consent) { msg('יש לאשר את מדיניות הפרטיות.', 'err'); return; }
+    go.disabled = true; msg('שולח…');
+    const body = { name: d.name.trim(), phone: (d.phone || '').trim(), email: d.email.trim(), message: (d.message || '').trim(), subject: 'פנייה חדשה מאתר ההדמיה', _subject: 'פנייה חדשה מאתר ההדמיה', consent: 'yes' };
+    if (lead.accessKey) body.access_key = lead.accessKey;
+    try {
+      const r = await fetch(lead.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error(r.status);
+      f.reset(); msg('הפרטים נשלחו, ונחזור בהקדם.', 'ok');
+    } catch (er) { msg('השליחה נכשלה. אפשר לנסות שוב מאוחר יותר.', 'err'); }
+    finally { go.disabled = false; }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<title>ניהול מנויים · Golden Brown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#121110;color:#ece6da;font-family:Heebo,system-ui,sans-serif;font-size:15px}
+a{color:#d9b77e}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:1px solid #2c2924;background:#1a1816;position:sticky;top:0;z-index:5}
+header b{color:#d9b77e;letter-spacing:.06em;font-size:18px}
+header .meta{color:#8c8476;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:20px 16px 110px}
+.card{background:#1d1b18;border:1px solid #2f2b25;border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 12px;font-size:17px}
+.login{max-width:420px;margin:8vh auto 0}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#a89f90;margin-bottom:10px}
+input[type=text],input[type=password],input[type=date],input[type=number],input[type=url]{font:inherit;font-size:15px;padding:9px 11px;border-radius:10px;border:1px solid #3b362e;background:#121110;color:#ece6da;width:100%}
+input.ltr{direction:ltr;text-align:left}
+input:focus{outline:2px solid #c9a063;outline-offset:1px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid #3b362e;background:#26231f;color:#ece6da;padding:8px 14px}
+button:hover{border-color:#5a5246}
+button.pri{background:#c9a063;border-color:#c9a063;color:#1b1813;font-weight:800}
+button.danger{color:#ff9b87}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>*{flex:1 1 180px}
+.row>button{flex:0 0 auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button.on{background:#c9a063;color:#1b1813;border-color:#c9a063;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid #2c2924;vertical-align:middle}
+th{color:#8c8476;font-weight:500}
+td .acts{display:flex;gap:6px;flex-wrap:wrap}
+td .acts button{padding:5px 9px;font-size:13px}
+.st{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px}
+.st.ok{background:#22382a;color:#9fdcb0}.st.soon{background:#3b331f;color:#f0d08a}.st.exp{background:#40231f;color:#ff9b87}.st.new{background:#26314a;color:#a9c3ff}
+.note{color:#8c8476;font-size:13px;line-height:1.5}
+.msg{min-height:20px;font-size:14px;margin-top:8px}
+.msg.err{color:#ff8f7a}.msg.ok{color:#9fdcb0}
+.warn{background:#3b2a1d;border:1px solid #6b4a2a;color:#f3c99a;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:16px}
+.cred{background:#121110;border:1px dashed #5a5246;border-radius:12px;padding:12px;direction:rtl;font-size:14px;line-height:1.6;margin-top:10px;overflow-wrap:anywhere}
+#app{padding-bottom:110px}
+.cred code{direction:ltr;unicode-bidi:embed;font-family:ui-monospace,Menlo,Consolas,monospace;color:#f0d08a}
+#pend{position:fixed;inset:auto 0 0 0;background:#1a1816;border-top:1px solid #3b362e;padding:12px 16px;display:none;z-index:6}
+#pend .in{max-width:980px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#pend .in span{flex:1 1 260px;color:#f0d08a}
+.hide{display:none!important}
+ol.steps{margin:6px 0 0;padding-inline-start:20px;color:#a89f90;font-size:13px;line-height:1.6}
+</style>
+<script src="../assets/vault.js"></script>
+</head>
+<body>
+<header><div><b>GOLDEN BROWN</b> · ניהול מנויים</div><div class="meta" id="meta"></div></header>
+<main>
+ <form class="card login" id="loginF">
+  <h2>כניסת מנהל</h2>
+  <label class="f">שם משתמש<input type="text" class="ltr" id="lU" autocomplete="username" spellcheck="false" autocapitalize="off" value="Admin"></label>
+  <label class="f">סיסמה<input type="password" class="ltr" id="lP" autocomplete="current-password"></label>
+  <button class="pri" type="submit" id="lGo" style="width:100%">כניסה</button>
+  <div class="msg" id="lMsg" role="status"></div>
+ </form>
+ <div id="app" class="hide">
+  <div class="warn hide" id="weak">סיסמת המנהל הנוכחית קלה לניחוש (היא מכילה רצף ספרות ארוך, כמו מספר טלפון). כל ההגנה על המנויים נשענת עליה, ולכן מומלץ להחליף אותה בלשונית "סיסמת מנהל" בסיסמה ארוכה ואקראית.</div>
+  <div class="warn hide" id="stale"></div>
+  <div class="tabs" role="tablist">
+   <button data-t="subs" class="on">מנויים</button><button data-t="buy">הגדרות רכישה</button><button data-t="gh">חיבור ל-GitHub</button><button data-t="pw">סיסמת מנהל</button><button type="button" id="viewApp">צפייה בהדמיה</button><button type="button" id="logout">יציאה</button>
+  </div>
+  <section data-p="subs">
+   <div class="card">
+    <h2>מנוי חדש</h2>
+    <div class="row">
+     <label class="f">שם משתמש<input type="text" class="ltr" id="nU" spellcheck="false" autocapitalize="off" placeholder="client-1001"></label>
+     <label class="f">סיסמה<input type="text" class="ltr" id="nP" spellcheck="false" autocomplete="off"></label>
+     <button type="button" id="nGen">סיסמה אחרת</button>
+     <label class="f">בתוקף עד<input type="date" id="nE"></label>
+     <button type="button" class="pri" id="nAdd">הוספה</button>
+    </div>
+    <p class="note">שם משתמש: אותיות באנגלית, ספרות, נקודה, מקף או קו תחתון (3–32 תווים). כדאי שלא יכיל שם או פרט מזהה. הסיסמה נוצרת באקראי; היא לא נשמרת בשום מקום ואי אפשר לשחזר אותה, רק להחליף.</p>
+    <div class="msg" id="nMsg"></div>
+    <div id="nOut"></div>
+   </div>
+   <div class="card">
+    <div class="row" style="align-items:center"><h2 style="margin:0" id="subsH">מנויים</h2><button type="button" id="purge">מחיקת מנויים שפגו</button></div>
+    <div id="list"></div>
+    <p class="note">מחיקה, החלפת סיסמה ומחיקת מנויים שפגו מצפינות את ההדמיה מחדש במפתח חדש, כדי שגישה ישנה לא תעבוד. מנוי שפג נחסם בכניסה, וכדאי למחוק מנויים שפגו פעם בחודש כדי שהחסימה תהיה מלאה.</p>
+   </div>
+  </section>
+  <section data-p="buy" class="hide">
+   <div class="card">
+    <h2>הגדרות רכישה ועמוד הנחיתה</h2>
+    <div class="row">
+     <label class="f">מחיר (₪)<input type="number" id="cPrice" min="1" step="1"></label>
+     <label class="f">תקופה<input type="text" id="cPeriod" placeholder="לשנה"></label>
+     <label class="f">הערת מחיר (למשל: כולל מע"מ)<input type="text" id="cVat"></label>
+    </div>
+    <label class="f">קישור לעמוד התשלום אצל ספק התשלום<input type="url" class="ltr" id="cPay" placeholder="https://..."></label>
+    <div class="row">
+     <label class="f">כתובת שליחת טופס "השארת פרטים"<input type="url" class="ltr" id="cLead" placeholder="https://formspree.io/f/..."></label>
+     <label class="f">מפתח גישה לטופס (רק אם השירות דורש)<input type="text" class="ltr" id="cLeadKey"></label>
+    </div>
+    <label class="f">זמן מסירת פרטי הגישה<input type="text" id="cDeliver" placeholder="תוך יום עסקים אחד מקבלת התשלום"></label>
+    <h2 style="margin-top:8px">פרטי העוסק (חובה בעסקת מכר מרחוק)</h2>
+    <div class="row">
+     <label class="f">שם העסק או העוסק<input type="text" id="bName"></label>
+     <label class="f">מספר עוסק או ח"פ<input type="text" class="ltr" id="bId"></label>
+    </div>
+    <div class="row">
+     <label class="f">כתובת<input type="text" id="bAddr"></label>
+     <label class="f">טלפון<input type="text" class="ltr" id="bPhone"></label>
+    </div>
+    <p class="note">את כתובת המייל שלך מגדירים רק בחשבון אצל ספק התשלום ובשירות הטפסים. היא לא נשמרת באתר ואינה גלויה ללקוחות.</p>
+    <button type="button" class="pri" id="cSave">שמירה (תפורסם עם השינויים)</button>
+    <div class="msg" id="cMsg"></div>
+   </div>
+  </section>
+  <section data-p="gh" class="hide">
+   <div class="card">
+    <h2>חיבור ל-GitHub (לפרסום השינויים)</h2>
+    <div class="row">
+     <label class="f">בעלים<input type="text" class="ltr" id="gOwner"></label>
+     <label class="f">מאגר<input type="text" class="ltr" id="gRepo"></label>
+     <label class="f">ענף<input type="text" class="ltr" id="gBranch"></label>
+     <label class="f">תיקיית האתר<input type="text" class="ltr" id="gDir"></label>
+    </div>
+    <label class="f">טוקן גישה (Fine-grained personal access token)<input type="password" class="ltr" id="gTok" autocomplete="off"></label>
+    <label class="f" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="gRem"> לזכור את הטוקן במכשיר הזה (נשמר מוצפן במפתח המנהל)</label>
+    <div class="row"><button type="button" id="gTest">בדיקת חיבור</button><button type="button" class="pri" id="gSave">שמירה</button></div>
+    <div class="msg" id="gMsg"></div>
+    <ol class="steps">
+     <li>ב-GitHub: Settings ← Developer settings ← Personal access tokens ← Fine-grained tokens ← Generate new token.</li>
+     <li>Repository access: Only select repositories, ובחירת המאגר של האתר בלבד.</li>
+     <li>Permissions ← Repository permissions ← Contents: Read and write. כדאי לקבוע תוקף לטוקן.</li>
+     <li>להעתיק את הטוקן לכאן. אין לשתף אותו עם אף אחד.</li>
+    </ol>
+   </div>
+  </section>
+  <section data-p="pw" class="hide">
+   <div class="card">
+    <h2>החלפת סיסמת מנהל</h2>
+    <div class="row">
+     <label class="f">סיסמה חדשה (12 תווים לפחות)<input type="password" class="ltr" id="pN" autocomplete="new-password"></label>
+     <label class="f">אימות<input type="password" class="ltr" id="pN2" autocomplete="new-password"></label>
+     <button type="button" class="pri" id="pGo">החלפה</button>
+    </div>
+    <p class="note">שם המשתמש נשאר Admin. ההחלפה מחליפה גם את מפתח המנהל ומצפינה את ההדמיה מחדש, כך שהסיסמה הקודמת לא תפתח יותר שום דבר. סיסמה שנשכחה אי אפשר לשחזר.</p>
+    <div class="msg" id="pMsg"></div>
+   </div>
+  </section>
+ </div>
+</main>
+<div id="pend"><div class="in"><span id="pendT"></span><button type="button" id="discard">ביטול השינויים</button><button type="button" class="pri" id="publish">פרסום</button></div><div class="in"><div class="msg" id="pubMsg" style="margin:6px 0 0"></div></div></div>
+<script>
+(() => {
+  'use strict';
+  const V = window.GBVault, $ = id => document.getElementById(id), te = V.te, td = V.td;
+  const say = (id, t, cls) => { const m = $(id); m.textContent = t || ''; m.className = 'msg' + (cls ? ' ' + cls : ''); };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const NAME = /^[a-z0-9][a-z0-9._-]{2,31}$/;
+  const GHKEY = 'gb3d_admin_gh', REVKEY = 'gb3d_admin_rev';
+  if (!V || !V.supported()) { say('lMsg', 'הדפדפן אינו תומך בניהול. יש להשתמש בגרסה עדכנית של Chrome, Edge, Firefox או Safari.', 'err'); $('lGo').disabled = true; return; }
+
+  let U = null, S = null, CFG = null, PASS = '', GH = null;
+  const P = { users: 0, rotate: false, config: false, admin: false, n: 0 };
+  const dirty = () => P.users || P.rotate || P.config || P.admin;
+  const ls = { get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }, del: k => { try { localStorage.removeItem(k); } catch (e) { } } };
+  const getJSON = async u => { const r = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+  const DEFCFG = { price: 750, period: 'לשנה', vat: '', payUrl: '', lead: { endpoint: '', accessKey: '' }, deliver: 'תוך יום עסקים אחד מקבלת התשלום', business: { name: '', id: '', address: '', phone: '' }, github: { owner: '', repo: '', branch: 'main', dir: 'docs' } };
+
+  // ---------- password generator: 3 groups of 4 from an unambiguous alphabet (~69 bits)
+  const ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  function genPass() { const out = []; while (out.length < 12) { const b = V.rnd(16); for (const x of b) if (x < 216 && out.length < 12) out.push(ALPHA[x % 54]); } return out.slice(0, 4).join('') + '-' + out.slice(4, 8).join('') + '-' + out.slice(8).join(''); }
+
+  // ---------- login
+  async function load(pass) {
+    const u = await getJSON('../vault/users.json');
+    const r = await V.unlock(u, V.ADMIN, pass);
+    if (!r || r.kind !== 'admin') return false;
+    const users = [];
+    for (const e of u.users) users.push({ h: e.h, exp: e.exp, since: e.since, s: e.s, name: td.decode(await V.open(r.A, e.nm, V.aad.name(u.id, e.h))), kek: await V.open(r.A, e.esc, V.aad.esc(u.id, e.h)), k: e.k });
+    U = u; S = { A: r.A, K: r.K, users, adminSlot: u.admin, newA: null };
+    return true;
+  }
+  $('loginF').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (V.norm($('lU').value) !== V.ADMIN) { say('lMsg', 'שם המשתמש או הסיסמה שגויים.', 'err'); return; }
+    $('lGo').disabled = true; say('lMsg', 'בודק…');
+    try {
+      const pass = $('lP').value;
+      if (!(await load(pass))) { await new Promise(r => setTimeout(r, 800)); say('lMsg', 'שם המשתמש או הסיסמה שגויים.', 'err'); $('lGo').disabled = false; return; }
+      PASS = pass; $('lP').value = '';
+      try { CFG = Object.assign({}, DEFCFG, await getJSON('../config.json')); } catch (er) { CFG = structuredClone(DEFCFG); }
+      CFG.lead = Object.assign({}, DEFCFG.lead, CFG.lead); CFG.business = Object.assign({}, DEFCFG.business, CFG.business); CFG.github = Object.assign({}, DEFCFG.github, CFG.github);
+      await loadGH();
+      $('weak').classList.toggle('hide', !/\d{7,}/.test(pass) && pass.length >= 12);
+      $('loginF').classList.add('hide'); $('app').classList.remove('hide');
+      await freshness();
+      fillCfg(); fillGH(); renderSubs(); resetNew(); pend();
+    } catch (er) { console.error(er); say('lMsg', 'הטעינה נכשלה: ' + er.message, 'err'); $('lGo').disabled = false; }
+  });
+  // the published site can lag a minute behind GitHub; prefer the repository copy when it is newer
+  async function freshness() {
+    const st = $('stale'); st.classList.add('hide');
+    if (GH && GH.token) {
+      try {
+        const u = JSON.parse(td.decode(await ghRaw(path('vault/users.json'))));
+        if (u.rev > U.rev) { const keep = U; U = u; if (!(await reload())) { U = keep; throw new Error('admin'); } }
+      } catch (e) { if (e.message === 'admin') { st.textContent = 'בגרסה העדכנית ב-GitHub סיסמת המנהל שונה. יש לצאת ולהיכנס עם הסיסמה החדשה.'; st.classList.remove('hide'); lockEdit(true); return; } }
+    }
+    const last = +ls.get(REVKEY) || 0;
+    if (U.rev < last) { st.textContent = 'האתר עדיין מתעדכן אחרי הפרסום האחרון (עד כדקה). יש לרענן את הדף בעוד רגע לפני שמבצעים שינויים.'; st.classList.remove('hide'); lockEdit(!(GH && GH.token)); }
+  }
+  async function reload() {
+    const r = await V.unlock(U, V.ADMIN, PASS); if (!r || r.kind !== 'admin') return false;
+    const users = [];
+    for (const e of U.users) users.push({ h: e.h, exp: e.exp, since: e.since, s: e.s, name: td.decode(await V.open(r.A, e.nm, V.aad.name(U.id, e.h))), kek: await V.open(r.A, e.esc, V.aad.esc(U.id, e.h)), k: e.k });
+    S = { A: r.A, K: r.K, users, adminSlot: U.admin, newA: null }; return true;
+  }
+  function lockEdit(on) { for (const b of document.querySelectorAll('section button, #publish')) b.disabled = on; }
+  $('logout').onclick = () => { if (dirty() && !confirm('יש שינויים שלא פורסמו. לצאת בכל זאת?')) return; location.reload(); };
+  $('viewApp').onclick = () => window.open('../app/', '_blank', 'noopener');
+  window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+  // ---------- tabs
+  for (const b of document.querySelectorAll('.tabs button[data-t]')) b.onclick = () => {
+    for (const x of document.querySelectorAll('.tabs button[data-t]')) x.classList.toggle('on', x === b);
+    for (const s of document.querySelectorAll('section[data-p]')) s.classList.toggle('hide', s.dataset.p !== b.dataset.t);
+  };
+  const showTab = t => document.querySelector(`.tabs button[data-t="${t}"]`).click();
+
+  // ---------- subscribers
+  function resetNew() { $('nU').value = ''; $('nP').value = genPass(); $('nE').value = V.addYear(V.today()); }
+  $('nGen').onclick = () => { $('nP').value = genPass(); };
+  const appUrl = () => new URL('../app/', location.href).href;
+  function credBox(name, pass, exp) {
+    const t = `פרטי הגישה להדמיית Golden Brown:\nכתובת: ${appUrl()}\nשם משתמש: ${name}\nסיסמה: ${pass}\nבתוקף עד: ${V.fmtDate(exp)}\nכדאי לשמור את הסיסמה במקום בטוח. אי אפשר לשחזר אותה, אבל אפשר לבקש סיסמה חדשה.`;
+    const line = (k, v, code) => `<div>${k}: <bdi dir="ltr">${code ? '<code>' + esc(v) + '</code>' : esc(v)}</bdi></div>`;
+    $('nOut').innerHTML = `<div class="cred" id="credT"><div>פרטי הגישה להדמיית Golden Brown:</div>${line('כתובת', appUrl())}${line('שם משתמש', name)}${line('סיסמה', pass, 1)}${line('בתוקף עד', V.fmtDate(exp))}<div>כדאי לשמור את הסיסמה במקום בטוח. אי אפשר לשחזר אותה, אבל אפשר לבקש סיסמה חדשה.</div></div><div class="row" style="margin-top:8px"><button type="button" id="credCopy">העתקת ההודעה</button></div><p class="note">הפרטים יעבדו רק אחרי "פרסום" ועדכון האתר (כדקה). את ההודעה שולחים ללקוח בערוץ פרטי, למשל מתיבת דואר עסקית או בהודעה.</p>`;
+    $('credCopy').onclick = async () => { try { await navigator.clipboard.writeText(t); say('nMsg', 'ההודעה הועתקה.', 'ok'); } catch (e) { say('nMsg', 'ההעתקה נכשלה. אפשר לסמן את הטקסט ולהעתיק ידנית.', 'err'); } };
+  }
+  async function slotFor(name, pass) { const s = V.rnd(16); return { s: V.b64e(s), kek: await V.kek(name, pass, s, U.it) }; }
+  $('nAdd').onclick = async () => {
+    const name = V.norm($('nU').value), pass = $('nP').value.trim(), exp = $('nE').value;
+    if (!NAME.test(name) || name === V.ADMIN) { say('nMsg', 'שם משתמש לא תקין.', 'err'); return; }
+    if (pass.length < 10) { say('nMsg', 'הסיסמה צריכה להכיל 10 תווים לפחות.', 'err'); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(exp)) { say('nMsg', 'יש לבחור תאריך תוקף.', 'err'); return; }
+    const h = await V.userHash(U.id, name);
+    if (S.users.some(u => u.h === h)) { say('nMsg', 'שם המשתמש כבר קיים.', 'err'); return; }
+    $('nAdd').disabled = true; say('nMsg', 'יוצר…');
+    try { const sl = await slotFor(name, pass); S.users.push({ h, exp, since: V.today(), s: sl.s, name, kek: sl.kek, isNew: true }); P.users++; credBox(name, pass, exp); say('nMsg', 'המנוי נוסף. כדי שייכנס לתוקף יש ללחוץ "פרסום".', 'ok'); resetNew(); renderSubs(); pend(); }
+    finally { $('nAdd').disabled = false; }
+  };
+  function status(u) { const t = V.today(); if (u.exp < t) return ['exp', 'פג']; const d = (new Date(u.exp + 'T00:00:00') - new Date(t + 'T00:00:00')) / 864e5; return d <= 30 ? ['soon', 'פג בעוד ' + Math.round(d) + ' ימים'] : ['ok', 'פעיל']; }
+  function renderSubs() {
+    const list = S.users.slice().sort((a, b) => a.exp < b.exp ? -1 : a.exp > b.exp ? 1 : a.name < b.name ? -1 : 1), t = V.today();
+    const act = S.users.filter(u => u.exp >= t).length;
+    $('subsH').textContent = `מנויים · ${act} פעילים · ${S.users.length - act} פגו`;
+    $('purge').disabled = !S.users.some(u => u.exp < t);
+    $('list').innerHTML = list.length ? `<table><thead><tr><th>שם משתמש</th><th>מנוי מאז</th><th>בתוקף עד</th><th>סטטוס</th><th></th></tr></thead><tbody>${list.map(u => { const [c, l] = status(u); return `<tr data-h="${u.h}"><td dir="ltr" style="text-align:right">${esc(u.name)}</td><td>${V.fmtDate(u.since)}</td><td>${V.fmtDate(u.exp)}</td><td><span class="st ${c}">${l}</span>${u.isNew ? ' <span class="st new">חדש</span>' : ''}</td><td><div class="acts"><button data-a="renew">חידוש לשנה</button><button data-a="reset">סיסמה חדשה</button><button data-a="del" class="danger">מחיקה</button></div></td></tr>`; }).join('')}</tbody></table>` : '<p class="note">עדיין אין מנויים.</p>';
+    for (const b of $('list').querySelectorAll('button[data-a]')) b.onclick = () => rowAct(b.closest('tr').dataset.h, b.dataset.a);
+  }
+  async function rowAct(h, a) {
+    const u = S.users.find(x => x.h === h); if (!u) return;
+    if (a === 'renew') { u.exp = V.addYear(u.exp > V.today() ? u.exp : V.today()); P.users++; say('nMsg', `המנוי ${u.name} חודש עד ${V.fmtDate(u.exp)}.`, 'ok'); }
+    if (a === 'reset') { if (!confirm(`ליצור סיסמה חדשה עבור ${u.name}? הסיסמה הקודמת תפסיק לעבוד.`)) return; const pass = genPass(), sl = await slotFor(u.name, pass); u.s = sl.s; u.kek = sl.kek; P.users++; P.rotate = true; credBox(u.name, pass, u.exp); say('nMsg', 'נוצרה סיסמה חדשה. היא תיכנס לתוקף אחרי "פרסום".', 'ok'); }
+    if (a === 'del') { if (!confirm(`למחוק את המנוי ${u.name}? הגישה שלו תיחסם.`)) return; S.users = S.users.filter(x => x !== u); P.users++; if (!u.isNew) P.rotate = true; }
+    renderSubs(); pend();
+  }
+  $('purge').onclick = () => {
+    const t = V.today(), gone = S.users.filter(u => u.exp < t); if (!gone.length) return;
+    if (!confirm(`למחוק ${gone.length} מנויים שפגו?`)) return;
+    S.users = S.users.filter(u => u.exp >= t); P.users++; P.rotate = true; renderSubs(); pend();
+  };
+
+  // ---------- purchase settings (config.json)
+  function fillCfg() {
+    $('cPrice').value = CFG.price; $('cPeriod').value = CFG.period; $('cVat').value = CFG.vat; $('cPay').value = CFG.payUrl; $('cLead').value = CFG.lead.endpoint; $('cLeadKey').value = CFG.lead.accessKey; $('cDeliver').value = CFG.deliver;
+    $('bName').value = CFG.business.name; $('bId').value = CFG.business.id; $('bAddr').value = CFG.business.address; $('bPhone').value = CFG.business.phone;
+  }
+  const okUrl = s => !s || /^https:\/\/[^\s]+$/i.test(s);
+  $('cSave').onclick = () => {
+    const price = Math.round(+$('cPrice').value);
+    if (!(price > 0 && price < 1e6)) { say('cMsg', 'מחיר לא תקין.', 'err'); return; }
+    if (!okUrl($('cPay').value.trim()) || !okUrl($('cLead').value.trim())) { say('cMsg', 'קישורים חייבים להתחיל ב-https://', 'err'); return; }
+    Object.assign(CFG, { price, period: $('cPeriod').value.trim() || 'לשנה', vat: $('cVat').value.trim(), payUrl: $('cPay').value.trim(), deliver: $('cDeliver').value.trim() || DEFCFG.deliver });
+    CFG.lead = { endpoint: $('cLead').value.trim(), accessKey: $('cLeadKey').value.trim() };
+    CFG.business = { name: $('bName').value.trim(), id: $('bId').value.trim(), address: $('bAddr').value.trim(), phone: $('bPhone').value.trim() };
+    P.config = true; pend(); say('cMsg', 'נשמר. השינויים יופיעו באתר אחרי "פרסום".', 'ok');
+  };
+
+  // ---------- GitHub connection
+  async function loadGH() {
+    const st = ls.get(GHKEY), g = CFG.github;
+    GH = { owner: (st && st.owner) || g.owner, repo: (st && st.repo) || g.repo, branch: (st && st.branch) || g.branch, dir: st && st.dir != null ? st.dir : g.dir, token: '' };
+    if (st && st.tok) { try { GH.token = td.decode(await V.open(S.A, st.tok, V.aad.tok(U.id))); } catch (e) { } }
+  }
+  function fillGH() { $('gOwner').value = GH.owner; $('gRepo').value = GH.repo; $('gBranch').value = GH.branch; $('gDir').value = GH.dir; $('gTok').value = GH.token; $('gRem').checked = !!(ls.get(GHKEY) || {}).tok; }
+  function readGH() { GH = { owner: $('gOwner').value.trim(), repo: $('gRepo').value.trim(), branch: $('gBranch').value.trim() || 'main', dir: $('gDir').value.trim().replace(/^\/+|\/+$/g, ''), token: $('gTok').value.trim() }; }
+  async function saveGH() { const st = { owner: GH.owner, repo: GH.repo, branch: GH.branch, dir: GH.dir }; if ($('gRem').checked && GH.token) st.tok = await V.seal(S.A, te.encode(GH.token), V.aad.tok(U.id)); ls.set(GHKEY, st); }
+  const path = s => (GH.dir ? GH.dir + '/' : '') + s;
+  const R = () => `/repos/${encodeURIComponent(GH.owner)}/${encodeURIComponent(GH.repo)}`;
+  const BR = () => GH.branch.split('/').map(encodeURIComponent).join('/');
+  async function gh(p, opt = {}) {
+    const r = await fetch('https://api.github.com' + p, { method: opt.method || 'GET', body: opt.body, headers: Object.assign({ Accept: opt.accept || 'application/vnd.github+json', Authorization: 'Bearer ' + GH.token }, opt.body ? { 'Content-Type': 'application/json' } : {}) });
+    if (!r.ok) { const t = await r.text().catch(() => ''); const m = { 401: 'הטוקן לא תקין או שפג תוקפו', 403: 'לטוקן אין הרשאת כתיבה למאגר', 404: 'המאגר, הענף או הקובץ לא נמצאו', 409: 'המאגר השתנה בזמן הפרסום', 422: 'המאגר השתנה בזמן הפרסום' }[r.status]; throw new Error((m || 'שגיאת GitHub') + ` (${r.status}) ${t.slice(0, 120)}`); }
+    return opt.raw ? r : r.json();
+  }
+  const ghRaw = async p => new Uint8Array(await (await gh(`${R()}/contents/${p.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(GH.branch)}`, { accept: 'application/vnd.github.raw', raw: true })).arrayBuffer());
+  $('gTest').onclick = async () => {
+    readGH(); say('gMsg', 'בודק…');
+    try { const repo = await gh(R()); await gh(`${R()}/git/ref/heads/${BR()}`); say('gMsg', repo.permissions && repo.permissions.push === false ? 'המאגר נמצא, אבל לטוקן אין הרשאת כתיבה.' : 'החיבור תקין.', repo.permissions && repo.permissions.push === false ? 'err' : 'ok'); }
+    catch (e) { say('gMsg', e.message, 'err'); }
+  };
+  $('gSave').onclick = async () => { readGH(); await saveGH(); say('gMsg', 'נשמר.', 'ok'); };
+  async function commit(files, message) {
+    const ref = await gh(`${R()}/git/ref/heads/${BR()}`), base = await gh(`${R()}/git/commits/${ref.object.sha}`), tree = [];
+    for (const f of files) {
+      if (f.content === null) { tree.push({ path: f.path, mode: '100644', type: 'blob', sha: null }); continue; }
+      const blob = await gh(`${R()}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: V.b64e(f.content), encoding: 'base64' }) });
+      tree.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    const t = await gh(`${R()}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
+    const c = await gh(`${R()}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: t.sha, parents: [ref.object.sha] }) });
+    await gh(`${R()}/git/refs/heads/${BR()}`, { method: 'PATCH', body: JSON.stringify({ sha: c.sha }) });
+    return c.sha;
+  }
+
+  // ---------- admin password
+  $('pGo').onclick = async () => {
+    const a = $('pN').value, b = $('pN2').value;
+    if (a.length < 12) { say('pMsg', 'הסיסמה צריכה להכיל 12 תווים לפחות.', 'err'); return; }
+    if (a !== b) { say('pMsg', 'הסיסמאות אינן תואמות.', 'err'); return; }
+    $('pGo').disabled = true; say('pMsg', 'מכין…');
+    try { const A = V.rnd(32), s = V.rnd(16); S.newA = A; S.adminSlot = { s: V.b64e(s), ...(await V.seal(await V.kek(V.ADMIN, a, s, U.it), A, V.aad.admin(U.id))) }; S.newPass = a; P.admin = true; P.rotate = true; $('pN').value = $('pN2').value = ''; pend(); say('pMsg', 'הסיסמה תוחלף אחרי "פרסום". כדאי לשמור אותה במקום בטוח.', 'ok'); }
+    finally { $('pGo').disabled = false; }
+  };
+
+  // ---------- pending changes and publishing
+  function pend() {
+    const parts = []; if (P.users) parts.push('מנויים'); if (P.config) parts.push('הגדרות רכישה'); if (P.admin) parts.push('סיסמת מנהל');
+    $('pend').style.display = dirty() ? 'block' : 'none';
+    $('pendT').textContent = dirty() ? `שינויים שלא פורסמו: ${parts.join(', ')}${P.rotate ? ' · ההדמיה תוצפן מחדש' : ''}` : '';
+    $('meta').textContent = U ? `גרסה ${U.rev} · עודכן ${new Date(U.updated).toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' })}` : '';
+  }
+  $('discard').onclick = async () => { if (!confirm('לבטל את כל השינויים שלא פורסמו?')) return; await reload(); try { CFG = Object.assign({}, DEFCFG, await getJSON('../config.json')); } catch (e) { } Object.assign(P, { users: 0, rotate: false, config: false, admin: false }); $('nOut').innerHTML = ''; fillCfg(); renderSubs(); pend(); say('pubMsg', ''); };
+  $('publish').onclick = async () => {
+    readGH();
+    if (!GH.token || !GH.owner || !GH.repo) { showTab('gh'); say('gMsg', 'כדי לפרסם צריך למלא את פרטי החיבור ל-GitHub.', 'err'); return; }
+    $('publish').disabled = $('discard').disabled = true;
+    try {
+      say('pubMsg', 'בודק שהנתונים עדכניים…');
+      const cur = JSON.parse(td.decode(await ghRaw(path('vault/users.json'))));
+      if (cur.id !== U.id || cur.rev !== U.rev) throw new Error('הנתונים ב-GitHub השתנו מאז הטעינה. יש לרענן את הדף ולבצע את השינויים מחדש.');
+      const files = []; let K = S.K, kv = U.kv, bundle = U.bundle;
+      const A = S.newA || S.A;
+      if (P.rotate) {
+        say('pubMsg', 'מוריד את ההדמיה כדי להצפין אותה מחדש…');
+        const ct = await ghRaw(path('vault/' + U.bundle.f));
+        const gz = await V.decBundle(S.K, ct, U.bundle.iv, U.id, U.kv);
+        kv = U.kv + 1; K = V.rnd(32);
+        say('pubMsg', 'מצפין במפתח חדש…');
+        const enc = await V.encBundle(K, gz, U.id, kv);
+        bundle = { f: `bundle-${kv}.bin`, iv: enc.iv, n: enc.ct.length };
+        files.push({ path: path('vault/' + bundle.f), content: enc.ct }, { path: path('vault/' + U.bundle.f), content: null });
+      }
+      const users = [];
+      for (const u of S.users) users.push({ h: u.h, exp: u.exp, since: u.since, s: u.s, k: await V.seal(u.kek, K, V.aad.kUser(U.id, u.h, u.exp, kv)), esc: await V.seal(A, u.kek, V.aad.esc(U.id, u.h)), nm: await V.seal(A, te.encode(u.name), V.aad.name(U.id, u.h)) });
+      const next = { v: 1, id: U.id, it: U.it, kv, rev: U.rev + 1, updated: new Date().toISOString(), bundle, admin: S.adminSlot, kAdmin: await V.seal(A, K, V.aad.kAdmin(U.id, kv)), users };
+      files.push({ path: path('vault/users.json'), content: te.encode(JSON.stringify(next, null, 1) + '\n') });
+      if (P.config) { const c = structuredClone(CFG); c.github = { owner: GH.owner, repo: GH.repo, branch: GH.branch, dir: GH.dir }; files.push({ path: path('config.json'), content: te.encode(JSON.stringify(c, null, 2) + '\n') }); }
+      say('pubMsg', 'מפרסם ב-GitHub…');
+      await commit(files, `Update subscribers and settings (rev ${next.rev})`);
+      U = next; S.K = K; S.A = A; S.newA = null; if (S.newPass) { PASS = S.newPass; S.newPass = null; }
+      for (const u of S.users) u.isNew = false;
+      Object.assign(P, { users: 0, rotate: false, config: false, admin: false });
+      ls.set(REVKEY, next.rev);
+      if ((ls.get(GHKEY) || {}).tok) await saveGH();
+      renderSubs(); pend();
+      $('pend').style.display = 'block'; say('pubMsg', 'פורסם. האתר יתעדכן בתוך כדקה.', 'ok'); setTimeout(() => { if (!dirty()) $('pend').style.display = 'none'; }, 6000);
+    } catch (e) { console.error(e); say('pubMsg', 'הפרסום נכשל: ' + e.message, 'err'); }
+    finally { $('publish').disabled = $('discard').disabled = false; }
+  };
+})();
+</script>
+</body>
+</html>
