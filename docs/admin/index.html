@@ -307,7 +307,7 @@ ol.steps{margin:6px 0 0;padding-inline-start:20px;color:#a89f90;font-size:13px;l
   const R = () => `/repos/${encodeURIComponent(GH.owner)}/${encodeURIComponent(GH.repo)}`;
   const BR = () => GH.branch.split('/').map(encodeURIComponent).join('/');
   async function gh(p, opt = {}) {
-    const r = await fetch('https://api.github.com' + p, { method: opt.method || 'GET', body: opt.body, headers: Object.assign({ Accept: opt.accept || 'application/vnd.github+json', Authorization: 'Bearer ' + GH.token, 'X-GitHub-Api-Version': '2022-11-28' }, opt.body ? { 'Content-Type': 'application/json' } : {}) });
+    const r = await fetch('https://api.github.com' + p, { method: opt.method || 'GET', body: opt.body, headers: Object.assign({ Accept: opt.accept || 'application/vnd.github+json', Authorization: 'Bearer ' + GH.token }, opt.body ? { 'Content-Type': 'application/json' } : {}) });
     if (!r.ok) { const t = await r.text().catch(() => ''); const m = { 401: 'הטוקן לא תקין או שפג תוקפו', 403: 'לטוקן אין הרשאת כתיבה למאגר', 404: 'המאגר, הענף או הקובץ לא נמצאו', 409: 'המאגר השתנה בזמן הפרסום', 422: 'המאגר השתנה בזמן הפרסום' }[r.status]; throw new Error((m || 'שגיאת GitHub') + ` (${r.status}) ${t.slice(0, 120)}`); }
     return opt.raw ? r : r.json();
   }
