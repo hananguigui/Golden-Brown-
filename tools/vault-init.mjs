@@ -2,6 +2,7 @@
 //
 //   GB_ADMIN_PASS=... node tools/vault-init.mjs init   <plainSiteDir> <docsDir>   new vault, admin only, no subscribers
 //   GB_ADMIN_PASS=... node tools/vault-init.mjs update <plainSiteDir> <docsDir>   new site version, keeps every subscriber
+//   GB_ADMIN_PASS=... node tools/vault-init.mjs extract <docsDir> <newDir>        writes the plain site back out of the vault
 //
 // The plain site (index.html, js/, data/, tex/) must never be committed to the public repository.
 // Uses docs/assets/vault.js itself, so the formats always match the browser code.
@@ -15,12 +16,32 @@ vm.runInThisContext(fs.readFileSync(new URL('../docs/assets/vault.js', import.me
 const V = globalThis.GBVault;
 const IT = 600000;
 
-const [cmd, src, docs] = process.argv.slice(2);
+const [cmd, argA, argB] = process.argv.slice(2);
 const PASS = process.env.GB_ADMIN_PASS;
-if (!['init', 'update'].includes(cmd) || !src || !docs || !PASS) {
-  console.error('usage: GB_ADMIN_PASS=... node tools/vault-init.mjs init|update <plainSiteDir> <docsDir>');
+if (!['init', 'update', 'extract'].includes(cmd) || !argA || !argB || !PASS) {
+  console.error('usage: GB_ADMIN_PASS=... node tools/vault-init.mjs init|update <plainSiteDir> <docsDir>\n       GB_ADMIN_PASS=... node tools/vault-init.mjs extract <docsDir> <newDir>');
   process.exit(2);
 }
+
+// ---- extract: decrypt the current bundle with the admin password and write the plain files to a new folder
+if (cmd === 'extract') {
+  const U = JSON.parse(fs.readFileSync(path.join(argA, 'vault', 'users.json'), 'utf8'));
+  const r = await V.unlock(U, V.ADMIN, PASS);
+  if (!r || r.kind !== 'admin') { console.error('wrong admin password'); process.exit(1); }
+  const out = path.resolve(argB), repo = path.resolve(new URL('..', import.meta.url).pathname);
+  if (out === repo || out.startsWith(repo + path.sep)) { console.error('choose a folder outside the repository, so the plain files cannot be committed by mistake'); process.exit(2); }
+  if (fs.existsSync(out) && fs.readdirSync(out).length) { console.error('the output folder must be new or empty'); process.exit(2); }
+  const files = V.unpack(new Uint8Array(zlib.gunzipSync(await V.decBundle(r.K, new Uint8Array(fs.readFileSync(path.join(argA, 'vault', U.bundle.f))), U.bundle.iv, U.id, U.kv))));
+  for (const [p, b] of Object.entries(files)) {
+    const f = path.resolve(out, p);
+    if (!f.startsWith(out + path.sep)) throw new Error('unsafe path in bundle: ' + p);
+    fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, b);
+  }
+  console.log(JSON.stringify({ cmd, id: U.id, kv: U.kv, rev: U.rev, files: Object.keys(files).length, out }));
+  process.exit(0);
+}
+
+const src = argA, docs = argB;
 const vaultDir = path.join(docs, 'vault'), usersFile = path.join(vaultDir, 'users.json');
 
 // ---- pack the plain site; check that the loader's runtime path rewrites still match the code

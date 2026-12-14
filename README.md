@@ -49,6 +49,12 @@ GB_ADMIN_PASS='…' node tools/vault-init.mjs update <plain-site-dir> docs
 
 Then commit `docs/vault/`.
 
+To get the plain site files back out of the vault, for example to edit them, run this. It writes them to a new folder, which must be outside the repository:
+
+```sh
+GB_ADMIN_PASS='…' node tools/vault-init.mjs extract docs <new-folder>
+```
+
 ## Security notes
 
 - Everything in this repository is public. Only the passwords protect the content, so the admin password must be strong.

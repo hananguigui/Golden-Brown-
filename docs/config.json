@@ -6,5 +6,5 @@
   "lead": { "endpoint": "", "accessKey": "" },
   "deliver": "תוך יום עסקים אחד מקבלת התשלום",
   "business": { "name": "", "id": "", "address": "", "phone": "" },
-  "github": { "owner": "hananguigui", "repo": "golden-brown-", "branch": "main", "dir": "docs" }
+  "github": { "owner": "hananguigui", "repo": "Golden-Brown-", "branch": "main", "dir": "docs" }
 }
